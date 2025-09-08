@@ -30,15 +30,18 @@ class MemecoinPricePrediction:
         
         for coin_id, df in self.data.items():
             print(f"Processing {coin_id}...")
+            print(f"Initial shape of {coin_id} data: {df.shape}")
             
             # Feature engineering
             processed_df = self.feature_engineer.prepare_features(df)
+            print(f"Shape after feature engineering for {coin_id}: {processed_df.shape}")
             
             # Prepare target variables
             processed_df = self.feature_engineer.prepare_target_variable(
                 processed_df, 
                 prediction_days=self.config.PREDICTION_DAYS
             )
+            print(f"Shape after preparing target for {coin_id}: {processed_df.shape}")
             
             self.processed_data[coin_id] = processed_df
         

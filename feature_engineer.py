@@ -38,7 +38,7 @@ class FeatureEngineer:
         df['bollinger_width'] = df['bollinger_upper'] - df['bollinger_lower']
         
         # Volume indicators
-        df['volume_sma_7'] = ta.volume.volume_sma(df['volume'], window=7)
+        df['volume_sma_7'] = ta.trend.sma_indicator(df['volume'], window=7)
         df['volume_ratio'] = df['volume'] / df['volume_sma_7']
         
         # Price change features
